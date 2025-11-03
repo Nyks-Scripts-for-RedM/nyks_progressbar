@@ -1,0 +1,150 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Rye', serif;
+}
+
+/* Container - Ekranın orta altında */
+.progress-container {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 480px;
+    /* Config.Width */
+    height: 240px;
+    /* Config.Height */
+    bottom: 150px;
+    /* Config.BottomOffset */
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.progress-container.active {
+    display: flex;
+    animation: fadeIn 0.3s forwards;
+}
+
+.progress-container.fadeOut {
+    animation: fadeOut 0.3s forwards;
+}
+
+/* Text */
+.progress-text {
+    font-size: 16px;
+    color: #d4af37;
+    /* Altın sarısı */
+    text-align: center;
+    margin-bottom: 5px;
+    /* bar'a olan uzaklığı*/
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9);
+    /*text gölge*/
+    letter-spacing: 0px;
+    font-weight: 400;
+}
+
+.progress-bar-wrapper {
+    position: relative;
+    width: 100%;
+    height: 80px;
+}
+
+/* Background (Siyah) */
+.progress-bar-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: url('brush.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: brightness(0) saturate(100%) invert(5%) sepia(10%) saturate(2000%) hue-rotate(350deg);
+}
+
+/* Fill (Kırmızı - Unity Fill Amount Style) */
+.progress-bar-fill {
+    position: absolute;
+    width: 0%;
+    height: 100%;
+    overflow: hidden;
+    transition: width 0.1s linear;
+}
+
+.progress-bar-fill::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 480px;
+    height: 100%;
+    background-image: url('brush.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: brightness(0.6) saturate(200%) invert(12%) sepia(100%) saturate(7000%) hue-rotate(0deg);
+}
+
+/* Animasyonlar */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(-50%) translateY(20px);
+    }
+}
+
+/* Responsive boyutlar için CSS variables */
+:root {
+    --progress-width: 480px;
+    --progress-height: 50px;
+    --progress-bottom: 75px;
+    --text-color: #d4af37;
+    --bg-filter: brightness(0) saturate(100%);
+    --fill-filter: invert(57%) sepia(44%) saturate(820%) hue-rotate(5deg) brightness(88%) contrast(94%);
+}
+
+
+.progress-container {
+    width: var(--progress-width);
+    height: var(--progress-height);
+    bottom: var(--progress-bottom);
+}
+
+.progress-text {
+    color: var(--text-color);
+}
+
+.progress-bar-bg {
+    filter: var(--bg-filter);
+}
+
+.progress-bar-fill::before {
+    width: var(--progress-width);
+    filter: var(--fill-filter);
+}
